@@ -18,11 +18,18 @@ SETTINGS = {
     "selected_features": (3, 1, 6),
     "neighbors": (5, 2, 15),
     "holdout_days": (4, 2, 8),
-    "buffer_budget_seconds": (100, 0, 3600),
+    "buffer_budget_seconds": (200, 0, 3600),
     "minimum_extra_seconds": (10, 1, 60),
+    "ab_route_cap_seconds": (140, 0, 3600),
+    "route_coverage_target": (0.90, 0.50, 1.0),
 }
 REQUIRED_GROUPS = ("reference", "candidate")
 ACTIONS = ("extend_stop", "keep_schedule", "manual_review", "defer_budget")
+# 最后两位为线路序号的线路（如 WB-01、WB-02、WB-03）计入 A/B 线合计获配。
+AB_ROUTE_SUFFIXES = ("01", "02")
+MANUAL_REVIEW_ROUTE = "03"
+# 单条线路留出观测达到该数量才校验覆盖口径，样本不足时仅报告、不拦截。
+MIN_ROUTE_HOLDOUT = 12
 
 FEATURE_RANGES = {
     "boarding_count": (0, 100),
